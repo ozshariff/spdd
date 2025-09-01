@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار سرعة الكتابة تصميم مهندس عمر عابدين معهد الشروق الادنى بالرس </title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #3090C7;
+            margin: 0;
+            padding: 15px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .start-btn, .set-text-btn, .save-text-btn, .add-all-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 5px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-right: 5px;
+        }
+
+        .set-text-btn {
+            background-color: #2196F3;
+        }
+
+        .save-text-btn {
+            background-color: #9c27b0;
+        }
+        
+        .add-all-btn {
+            background-color: #FF9800;
+        }
+
+        .start-btn:hover {
+            background-color: #45a049;
+        }
+
+        .set-text-btn:hover {
+            background-color: #1976D2;
+        }
+
+        .save-text-btn:hover {
+            background-color: #7b1fa2;
+        }
+        
+        .add-all-btn:hover {
+            background-color: #F57C00;
+        }
+
+        .text-display {
+            background-color: #f8f9fa;
+            padding: 5px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            line-height: 1;
+            font-size: 22px;
+            color: #000000;
+        }
+
+        .word {
+            display: inline-block;
+            margin: 0 4px;
+            padding: 2px 4px;
+            border-radius: 15px;
+        }
+
+        .current {
+            background-color: #461B7E;
+            color: #461B7E;
+        }
+
+        .correct {
+            background-color: #FFFFFF;
+            color: #155724;
+        }
+
+        .incorrect {
+            color: #db1212;
+            background-color: #d9eed2;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 5px;
+            border: 2px solid #FFFF;
+            border-radius: 5px;
+            font-size: 24px;
+            resize: none;
+            margin-bottom: 5px;
+            direction: rtl;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #1a0be4;
+        }
+
+        .results {
+            background-color: #e9ecef;
+            padding: 5px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .results h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .stat-box {
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .correct-stats {
+            background-color: #FFFFFF;
+            color: #155724;
+        }
+
+        .incorrect-stats {
+            background-color: #78bef7;
+            color: #721c24;
+        }
+
+        .custom-text-area {
+            display: none;
+            margin-bottom: 5px;
+        }
+
+        .custom-text-area.show {
+            display: block;
+        }
+
+        .text-selection {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .text-selection select {
+            padding: 8px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            min-width: 200px;
+        }
+
+        .text-title-input {
+            padding: 8px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .activation-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .activation-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .activation-content h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .activation-input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .activation-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .activation-btn:hover {
+            background-color: #45a049;
+        }
+
+        .error-message {
+            color: #d9534f;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .text-manager {
+            display: none;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .text-manager.show {
+            display: block;
+        }
+        
+        .text-manager h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        
+        .text-list {
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .text-item {
+            background-color: #f1f1f1;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .text-item-title {
+            font-weight: bold;
+            flex-grow: 1;
+        }
+        
+        .text-item-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .text-item-actions button {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        
+        .predefined-texts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .predefined-text {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .predefined-text:hover {
+            background-color: #d8dfe5;
+        }
+        
+        .predefined-text h4 {
+            margin-top: 0;
+            color: #2196F3;
+        }
+        
+        .predefined-text p {
+            color: #555;
+            margin-bottom: 0;
+        }
+        
+        .no-texts {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: #2196F3;
+            border-bottom: 3px solid #2196F3;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .word-count {
+            background-color: #f1f1f1;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="activation-modal" id="activationModal">
+        <div class="activation-content">
+            <h2>تفعيل البرنامج</h2>
+            <p>يرجى إدخال كود التفعيل لاستخدام البرنامج</p>
+            <input type="text" class="activation-input" id="activationCode" placeholder="كود التفعيل">
+            <button class="activation-btn" onclick="checkActivation()">تفعيل</button>
+            <p class="error-message" id="activationError">كود التفعيل غير صحيح. يرجى المحاولة مرة أخرى.</p>
+        </div>
+    </div>
+
+    <div class="container" id="mainApp" style="display: none;">
+        <div class="header">
+            <h3>اختبار سرعة الكتابة تصميم مهندس عمر عابدين معهد الشروق الادنى بالرس</h3>
+            <div class="controls">
+                <span class="timer">10:00</span>
+                <button class="set-text-btn" onclick="toggleTextManager()">إدارة النصوص</button>
+                <button class="save-text-btn" onclick="deleteSavedText()">حذف النص</button>
+                <select id="savedTexts" onchange="loadSavedText()">
+                    <option value="">اختر نصاً محفوظاً</option>
+                </select>
+                <button class="start-btn" onclick="startTest()">بدء جديد</button>
+            </div>
+        </div>
+        
+                
+        <div class="text-manager" id="textManager">
+            <h3>إدارة النصوص</h3>
+            
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('predefined-tab')">نصوص جاهزة</button>
+                <button class="tab-btn" onclick="switchTab('custom-tab')">نص مخصص</button>
+                <button class="tab-btn" onclick="switchTab('saved-tab')">النصوص المحفوظة</button>
+            </div>
+            
+            <div id="predefined-tab" class="tab-content active">
+                <div class="predefined-texts">
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن القراءة', 'القراءة هي نافذة الإنسان على العالم من حوله ومن خلالها يتعرف على الثقافات المختلفة ويتوسع في مداركه وتتطور قدراته العقلية والفكرية وهي غذاء للعقل والروح فالقارئ يعيش حياة متعددة من خلال الكتب التي يقرأها ويتعرف على تجارب الآخرين وخبراتهم مما يثري تجربته الشخصية ويوسع آفاقه وتعتبر القراءة من أهم الوسائل لاكتساب المعرفة والمعلومات في مختلف المجالات وهي تساعد على تنمية القدرات التحليلية والنقدية لدى الفرد كما أنها تساهم في تحسين مستوى اللغة والمفردات وتطوير أسلوب التعبير والكتابة والقراءة المنتظمة تساعد على تقوية الذاكرة وزيادة التركيز وتنشيط الدماغ كما أنها وسيلة رائعة للاسترخاء والتخلص من التوتر والضغوط اليومية فالقارئ ينغمس في عالم الكتب وينسى همومه ومشاكله ويجب تشجيع الأطفال على القراءة منذ الصغر وغرس حب الكتاب في نفوسهم وتوفير الكتب المناسبة لأعمارهم واهتماماتهم وتخصيص وقت يومي للقراءة في حياة كل فرد لأن القراءة هي استثمار حقيقي في تنمية الذات وبناء المستقبل والقراءة تفتح العقول وتوسع المدارك وتجعل الإنسان أكثر وعياً وإدراكاً لما يدور حوله وهي مفتاح للعلم والمعرفة والثقافة ولا يمكن لأي إنسان أن يتطور وينمو بدون القراءة فهي الوسيلة الأساسية لانتقال المعرفة عبر الأجيال وتطوير المجتمعات ونهضتها والقراءة تساعد على فهم الآخرين وتقبل آرائهم وتوسيع الأفق الفكري للإنسان مما يجعله أكثر تسامحاً وتفهماً للاختلافات بين الناس والقراءة تمكن الإنسان من السفر عبر الزمن والتعرف على حضارات الأمم السابقة وثقافاتها وفلسفاتها وتجاربها مما يثري فكره ويوسع مداركه وتجعله أكثر حكمة في تعامله مع الحياة وتحدياتها المختلفة')">
+                        <h4>نص عن القراءة <span class="word-count">(عدد الكلمات: 225)</span></h4>
+                        <p>القراءة هي نافذة الإنسان على العالم من حوله ومن خلالها يتعرف على الثقافات المختلفة ويتوسع في مداركه وتتطور قدراته العقلية والفكرية...</p>
+                    </div>
+                    
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن التكنولوجيا', 'أصبحت التكنولوجيا جزءا لا يتجزأ من حياتنا اليومية وأثرت بشكل كبير على جميع المجالات من اتصالات ومواصلات وطب وتعليم وغيرها وقد سهلت التكنولوجيا الكثير من الأمور التي كانت تحتاج إلى وقت وجهد كبيرين وأصبح العالم قرية صغيرة يمكن التواصل مع أي شخص في أي مكان في العالم بضغطة زر وساهمت التكنولوجيا في تطوير المجال الطبي وتحسين جودة الرعاية الصحية وتشخيص الأمراض وعلاجها كما غيرت طريقة التعليم وجعلت المعرفة متاحة للجميع في أي وقت ومن أي مكان ولكن يجب استخدام التكنولوجيا بشكل معتدل ومسؤول وتجنب السلبيات المرتبطة بها مثل الإدمان على الأجهزة الإلكترونية والعزلة الاجتماعية وانتهاك الخصوصية وتؤثر التكنولوجيا أيضا على سوق العمل حيث تستبدل بعض الوظائف التقليدية بأخرى جديدة تتطلب مهارات مختلفة ويجب على الأفراد تطوير مهاراتهم باستمرار لمواكبة متطلبات العصر الرقمي وتعد التكنولوجيا سلاحا ذا حدين يمكن استخدامها للخير أو للشر ويعتمد ذلك على أخلاقيات المستخدمين والضوابط التي يضعونها لاستخدامها والتكنولوجيا سهلت حياتنا بشكل كبير ولكنها أيضا جعلتنا أكثر اعتماداً عليها مما قد يشكل خطراً في حالة انقطاعها أو تعطلها لذلك يجب أن نحافظ على توازن في استخدامنا للتكنولوجيا وأن نطور مهاراتنا التقليدية أيضا ولا نعتمد كلياً على التكنولوجيا في كل شيء فالتكنولوجيا الحديثة مثل الذكاء الاصطناعي وإنترنت الأشياء والبلوك تشين أحدثت ثورة في طريقة عيشنا وعملنا وتواصلنا وأصبحت جزءاً أساسياً من البنية التحتية للمجتمعات الحديثة وتؤثر على كل جانب من جوانب حياتنا من الصحة إلى الترفيه إلى التعليم إلى العمل')">
+                        <h4>نص عن التكنولوجيا <span class="word-count">(عدد الكلمات: 222)</span></h4>
+                        <p>أصبحت التكنولوجيا جزءا لا يتجزأ من حياتنا اليومية وأثرت بشكل كبير على جميع المجالات من اتصالات ومواصلات وطب وتعليم وغيرها...</p>
+                    </div>
+                    
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن الصحة', 'الصحة هي أغلى ما يملك الإنسان وهي أساس الحياة السعيدة الناجحة ولا يمكن تعويضها بمال أو كنز والعناية بالصحة مسؤولية فردية يجب أن يحرص عليها كل شخص من خلال اتباع نمط حياة صحي يشمل الغذاء المتوازن الذي يحتوي على جميع العناصر الغذائية التي يحتاجها الجسم وممارسة الرياضة بانتظام والتي تساعد على تقوية الجسم وتحسين الدورة الدموية وتقليل خطر الإصابة بالأمراض والنوم الكافي الذي يسمح للجسم بالراحة واستعادة نشاطه والابتعاد عن العادات السيئة مثل التدخين وتناول المشروبات الكحولية التي تدمر الصحة وتسبب الأمراض الخطيرة والوقاية خير من العلاج لذلك يجب الاهتمام بالفحوصات الدورية والكشف المبكر عن الأمراض مما يزيد فرص الشفاء ويقلل من المضاعفات والصحة النفسية لا تقل أهمية عن الصحة الجسدية ويجب الاهتمام بها وممارسة الأنشطة التي تقلل التوتر والضغط النفسي وتعود بالنفع على الحالة المزاجية والعقلية والصحة الجيدة تمكن الإنسان من العطاء والإنتاج وتحقيق أهدافه في الحياة والعناية بالصحة لا تقتصر على الفرد فقط بل هي مسؤولية المجتمع بأكمله من خلال توفير الرعاية الصحية المناسبة وتوعية الناس بأهمية المحافظة على صحتهم وتوفير البيئة المناسبة لحياة صحية سليمة خالية من الملوثات والعوامل الضارة التي تؤثر على صحة الإنسان كما أن الصحة النفسية تلعب دوراً مهماً في الصحة العامة للفرد فالإنسان السليم نفسياً يكون أكثر إنتاجية وتفاؤلاً وقدرة على مواجهة التحديات والصعوبات التي تواجهه في الحياة')">
+                        <h4>نص عن الصحة <span class="word-count">(عدد الكلمات: 205)</span></h4>
+                        <p>الصحة هي أغلى ما يملك الإنسان وهي أساس الحياة السعيدة الناجحة ولا يمكن تعويضها بمال أو كنز والعناية بالصحة مسؤولية فردية...</p>
+                    </div>
+                    
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن الرياضة', 'الرياضة هي نشاط بدني يحافظ على صحة الجسم ويمنحه الطاقة والنشاط وهي ليست مجرد هواية أو تسلية بل أسلوب حياة يجب الالتزام به لما لها من فوائد عديدة على الصحة الجسدية والنفسية فالرياضة تقوي العضلات والعظام وتحسن الدورة الدموية وتنظم ضربات القلب وتقلل من خطر الإصابة بالأمراض المزمنة مثل السكري وضغط الدم وأمراض القلب كما أنها تحسن المزاج وتقلل التوتر والقلق والاكتئاب من خلال إفراز هرمونات السعادة في الجسم وتساعد على النوم بشكل أفضل وتزيد الثقة بالنفس وتحسن المظهر الخارجي للجسم وهناك أنواع كثيرة من الرياضات يمكن ممارستها حسب الرغبة مثل المشي والجري والسباحة وكرة القدم وكرة السلة واليوجا وغيرها ويجب ممارسة الرياضة بانتظام وبطريقة صحيحة وتحت إشراف مدرب متخصص في البداية لتجنب الإصابات والاستفادة القصوى منها وتشجيع الأطفال على ممارسة الرياضة منذ الصغر لبناء أجسام قوية وعادات صحية تدوم معهم طوال الحياة والرياضة تعلم الإنسان الانضباط والصبر والتعاون والعمل الجماعي وهي وسيلة رائعة للترفيه والتسلية وتكوين الصداقات وبناء العلاقات الاجتماعية مع الآخرين كما أن الرياضة تنمي روح المنافسة الشريفة وتعلم الإنسان كيفية الفوز والخسارة بأخلاق عالية وتقبل النتائج بكل شجاعة وتؤثر الرياضة إيجابياً على الصحة العقلية حيث تنشط الدورة الدموية في الدماغ مما يحسن الذاكرة والتركيز والقدرات المعرفية')">
+                        <h4>نص عن الرياضة <span class="word-count">(عدد الكلمات: 189)</span></h4>
+                        <p>الرياضة هي نشاط بدني يحافظ على صحة الجسم ويمنحه الطاقة والنشاط وهي ليست مجرد هواية أو تسلية بل أسلوب حياة يجب الالتزام به...</p>
+                    </div>
+                    
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن السفر', 'السفر هو أحد أجمل التجارب التي يمكن أن يمر بها الإنسان فهو يوسع الآفاق ويثري الخبرات ويعلم الإنسان الكثير عن الثقافات المختلفة والعادات والتقاليد المتنوعة وهو فرصة للتعرف على أناس جدد وبناء صداقات من مختلف أنحاء العالم والسفر يكسر الروتين اليومي ويجدد الطاقة ويغير الحالة المزاجية للإنسان ويجعله أكثر تفاؤلا وسعادة كما أنه يساعد على اكتشاف الذات والتعرف على القدرات الكامنة داخل الإنسان التي قد لا تظهر في البيئة المعتادة وهناك أنواع مختلفة من السفر فمنه السياحي والتعليمي والعلاجي والتجاري وغيرها ولكل نوع فوائده الخاصة ويجب التخطيط الجيد للسفر واختيار الوجهة المناسبة والميزانية المتاحة والاستفادة القصوى من الرحلة بتعلم شيء جديد أو اكتشاف مكان جميل أو ممارسة نشاط مميز والسفر يعلم الإنسان التواضع والصبر والتكيف مع الظروف المختلفة ويجعله أكثر تقبلا للآخرين واحتراما لاختلافاتهم والسفر يجعل الإنسان يقدر وطنه أكثر ويفهم معنى الانتماء والهوية الوطنية ويشعره بنعمة الأمان والاستقرار الذي يعيش فيه في وطنه كما أن السفر يعزز الاستقلالية والاعتماد على النفس ويطور مهارات حل المشكلات واتخاذ القرارات حيث يواجه المسافر مواقف جديدة وتحديات مختلفة تدفعه للتفكير بشكل إبداعي وإيجاد حلول مناسبة كما أن السفر يزيد من المعرفة بالجغرافيا والتاريخ والطبيعة ويجعل الإنسان أكثر وعياً بالعالم من حوله')">
+                        <h4>نص عن السفر <span class="word-count">(عدد الكلمات: 188)</span></h4>
+                        <p>السفر هو أحد أجمل التجارب التي يمكن أن يمر بها الإنسان فهو يوسع الآفاق ويثري الخبرات ويعلم الإنسان الكثير عن الثقافات المختلفة...</p>
+                    </div>
+                    
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن التعليم', 'التعليم هو أساس تقدم المجتمعات وتطورها وهو حق لكل إنسان وواجب على الدولة توفيره للجميع بدون تمييز والتعليم الجيد يبني شخصية متكاملة للفرد ويمنحه المعرفة والمهارات اللازمة لمواجهة تحديات الحياة ويساهم في تنمية التفكير النقدي والإبداعي والقدرة على حل المشكلات واتخاذ القرارات الصحيحة والتعليم يعزز القيم الإيجابية والمواطنة الصالحة ويسهم في خلق جيل واعٍ قادر على الإبداع والابتكار وقيادة المستقبل وقد تطورت أساليب التعليم بشكل كبير في العصر الحديث وأصبح هناك تركيز على التعلم النشط القائم على المشاركة والتجربة والبحث بدلا من الحفظ والتلقين وأصبحت التكنولوجيا تلعب دورا مهما في العملية التعليمية من خلال الفصول الافتراضية والمواد التفاعلية والتعلم عن بعد ويجب على المعلمين تطوير أساليبهم التدريسية باستمرار لمواكبة التغيرات واحتياجات الطلاب وعلى الطلاب الاجتهاد والاستفادة القصوى من فرص التعليم المتاحة لهم والتعليم المستمر هو مفتاح النجاح في العصر الحديث حيث يجب على الإنسان أن يستمر في التعلم طوال حياته لمواكبة التطورات السريعة في جميع المجالات فالتعلم لا يقتصر على السنوات الدراسية فقط بل هو عملية مستمرة طوال الحياة تمكن الإنسان من تطوير نفسه ومواكبة متطلبات العصر وتحقيق طموحاته وأهدافه الشخصية والمهنية')">
+                        <h4>نص عن التعليم <span class="word-count">(عدد الكلمات: 172)</span></h4>
+                        <p>التعليم هو أساس تقدم المجتمعات وتطورها وهو حق لكل إنسان وواجب على الدولة توفيره للجميع بدون تمييز والتعليم الجيد يبني شخصية متكاملة...</p>
+                    </div>
+                    
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن البيئة', 'البيئة هي كل ما يحيط بنا من كائنات حية ومواد غير حية تؤثر على حياتنا بشكل مباشر أو غير مباشر وهي نظام متكامل ومتوازن خلقه الله تعالى بدقة وإتقان والحفاظ على البيئة مسؤولية جماعية تقع على عاتق كل فرد في المجتمع ويجب ترشيد استهلاك الموارد الطبيعية والمحافظة على نظافة البيئة وعدم تلويثها بالنفايات والمواد الضارة والتشجير ومكافحة التصحر والحد من انبعاث الغازات السامة التي تسبب الاحتباس الحراري وتغير المناخ والاهتمام بالتنوع البيولوجي وحماية الكائنات المهددة بالانقراض لأن كل كائن له دور مهم في النظام البيئي والتلوث البيئي له آثار سلبية خطيرة على صحة الإنسان والكائنات الأخرى ويسبب العديد من الأمراض ويؤثر على جودة الحياة ويجب نشر الوعي البيئي بين أفراد المجتمع وخاصة الأطفال وغرس حب البيئة والاهتمام بها في نفوسهم منذ الصغر ووضع القوانين الصارمة التي تحمي البيئة وتفرض عقوبات على المخالفين والبيئة النظيفة هي حق للجميع وواجب على الجميع المحافظة عليها للأجيال القادمة ليعيشوا في بيئة صحية نظيفة خالية من التلوث كما أن الحفاظ على البيئة يحمي التنوع الحيوي ويضمن استمرار الحياة على كوكب الأرض للأجيال القادمة ويحافظ على الموارد الطبيعية من الاستنزاف والاندثار')">
+                        <h4>نص عن البيئة <span class="word-count">(عدد الكلمات: 175)</span></h4>
+                        <p>البيئة هي كل ما يحيط بنا من كائنات حية ومواد غير حية تؤثر على حياتنا بشكل مباشر أو غير مباشر وهي نظام متكامل ومتوازن خلقه الله تعالى...</p>
+                    </div>
+                    
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن العمل الجماعي', 'العمل الجماعي هو أساس النجاح في أي مجال وهو تعاون مجموعة من الأفراد لتحقيق هدف مشترك باستخدام مهارات وقدرات كل فرد منهم والعمل الجماعي يزيد من الإنتاجية والإبداع ويقلل من الوقت والجهد المبذول لتحقيق الأهداف كما أنه يخلق بيئة من الثقة والاحترام المتبادل بين أفراد الفريق ويتطلب العمل الجماعي مهارات تواصل فعالة وتقبل الآراء المختلفة وحل النزاعات بطريقة إيجابية وتوزيع المهام حسب قدرات كل فرد وتقدير جهود الآخرين والقيادة الحكيمة التي توجه الفريق وتحفزه على العمل وتذلل الصعوبات التي تواجهه والعمل الفردي قد يكون أسرع في بعض الأحيان ولكن العمل الجماعي يحقق نتائج أفضل على المدى الطويل ويبني علاقات قوية ومتينة بين أفراد الفريق ويعلمهم الصبر والتعاون والتضحية من أجل المصلحة العامة ويجب تشجيع العمل الجماعي في المدارس والجامعات ومؤسسات العمل لبناء جيل قادر على العمل ضمن فريق وتحقيق الإنجازات الكبيرة والعمل الجماعي يجعل الأفراد يكملون بعضهم البعض ويستفيدون من نقاط قوة بعضهم البعض ويتغلبون على نقاط الضعف كما أن العمل الجماعي ينمي روح المسؤولية والالتزام لدى الأفراد ويشعرهم بأهمية دورهم في تحقيق النجاح الجماعي')">
+                        <h4>نص عن العمل الجماعي <span class="word-count">(عدد الكلمات: 165)</span></h4>
+                        <p>العمل الجماعي هو أساس النجاح في أي مجال وهو تعاون مجموعة من الأفراد لتحقيق هدف مشترك باستخدام مهارات وقدرات كل فرد منهم...</p>
+                    </div>
+                    
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن الوقت', 'الوقت هو أغلى ما نملك في الحياة وهو مورد غير متجدد لا يمكن تعويضه أو استرجاعه وإدارته بشكل صحيح هي مفتاح النجاح في الحياة الشخصية والمهنية والاستفادة من الوقت تتطلب التخطيط الجيد وتحديد الأولويات وتجنب تضييع الوقت في أمور غير مهمة أو مفيدة وتنظيم الوقت يساعد على إنجاز المهام بشكل أسرع وأفضل ويقلل من الضغط والتوتر ويوفر وقتا للراحة والترفيه وتطوير الذات ويجب أن يكون هناك توازن بين وقت العمل ووقت الراحة ووقت العائلة والوقت الشخصي لأن الإفراط في العمل على حساب الصحة والعلاقات الاجتماعية له آثار سلبية على المدى الطويل والتسويف وتأجيل المهام من أسوأ عادات إدارة الوقت لأنها تتراكم المهام وتزيد الضغط وتقلل الإنتاجية ويجب استغلال أوقات الانتظار والفراغ في أنشطة مفيدة مثل القراءة أو التعلم أو التخطيط للمستقبل والوقت كالسيف إن لم تقطعه قطعك والوقت الذي يمر لا يعود أبدا لذلك يجب استغلاله بشكل جيد في ما ينفع ويحقق الأهداف والطموحات فالوقت المنظم يساعد الإنسان على تحقيق التوازن بين مختلف جوانب حياته ويشعره بالإنجاز والرضا عن نفسه ويقلل من الشعور بالتوتر والقلق الناتج عن تراكم المهام وضغوط الحياة')">
+                        <h4>نص عن الوقت <span class="word-count">(عدد الكلمات: 171)</span></h4>
+                        <p>الوقت هو أغلى ما نملك في الحياة وهو مورد غير متجدد لا يمكن تعويضه أو استرجاعه وإدارته بشكل صحيح هي مفتاح النجاح في الحياة الشخصية...</p>
+                    </div>
+                    
+                    <div class="predefined-text" onclick="addPredefinedText('نص عن اللغة العربية', 'اللغة العربية هي لغة القرآن الكريم وهي من أقدم اللغات وأغناها بالمفردات والمعاني وتتميز بجمالها وقوتها في التعبير ودقة مفرداتها في وصف المشاعر والأفكار وهي لغة الضاد التي تحتوي على حرف لا يوجد في أي لغة أخرى وتعتبر اللغة العربية من أصعب اللغات تعليما لغير الناطقين بها بسبب قواعدها النحوية والصرفية المعقدة والتي تمنحها مرونة وقوة في التعبير وقد ساهمت اللغة العربية في الحفاظ على التراث الثقافي والعلمي العربي والإسلامي ونقل المعارف والعلوم إلى الحضارات الأخرى ويجب الحفاظ على اللغة العربية من التلوث اللغوي واختراق المفردات الأجنبية لها وتشجيع الأطفال على تعلمها وإتقانها منذ الصغر واستخدامها بشكل صحيح في الحياة اليومية والاهتمام بدراسة آدابها وشعرها ونثرها الغني بالمعاني الجميلة والبلاغة الرائعة التي تظهر روعة هذه اللغة وقدرتها على التعبير عن أدق المشاعر والأفكار واللغة العربية هي هوية الأمة وعنوان حضارتها وتاريخها العريق وهي لغة غنية بمترادفاتها وتعبيراتها الجميلة التي تعبر عن عمق الثقافة العربية والإسلامية وتاريخها العريق الذي يمتد لآلاف السنين وتعتبر اللغة العربية من اللغات الرسمية في الأمم المتحدة وتحظى باهتمام كبير في العالم لما تمثله من أهمية ثقافية ودينية وتاريخية')">
+                        <h4>نص عن اللغة العربية <span class="word-count">(عدد الكلمات: 172)</span></h4>
+                        <p>اللغة العربية هي لغة القرآن الكريم وهي من أقدم اللغات وأغناها بالمفردات والمعاني وتتميز بجمالها وقوتها في التعبير ودقة مفرداتها...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="custom-tab" class="tab-content">
+                <input type="text" id="textTitle" class="text-title-input" placeholder="عنوان النص (اختياري)" />
+                <textarea 
+                    id="customText" 
+                    placeholder="أدخل النص المخصص هنا..."
+                ></textarea>
+                <button class="save-text-btn" onclick="saveCustomText()">حفظ النص</button>
+                <button class="set-text-btn" onclick="setCustomText()">استخدام النص</button>
+            </div>
+            
+            <div id="saved-tab" class="tab-content">
+                <div class="text-list" id="textList">
+                    <!-- سيتم ملؤها بالنصوص المحفوظة -->
+                </div>
+            </div>
+        </div>
+
+        <div class="text-display" id="textDisplay"></div>
+
+        <textarea 
+            id="userInput" 
+            placeholder="اضغط على زر البدء للبدء..." 
+            disabled
+        ></textarea>
+
+        <div class="results" id="results">
+            <h2>النتائج:</h2>
+            <div class="stats">
+                <div class="stat-box correct-stats">
+                    <h3>الكلمات الصحيحة</h3>
+                    <p id="correctWords">0</p>
+                </div>
+                <div class="stat-box incorrect-stats">
+                    <h3>الكلمات الخاطئة</h3>
+                    <p id="incorrectWords">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Constants
+        const ACTIVATION_CODE = "19701970";
+        const DEVICE_ID_KEY = "typingTest_deviceId";
+        const ACTIVATION_KEY = "typingTest_activated";
+        
+        // Generate a unique device ID based on browser fingerprint
+        function generateDeviceId() {
+            const navigatorInfo = navigator.userAgent + navigator.language + navigator.hardwareConcurrency + 
+                                (screen.width * screen.height) + new Date().getTimezoneOffset();
+            
+            let hash = 0;
+            for (let i = 0; i < navigatorInfo.length; i++) {
+                const char = navigatorInfo.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash; // Convert to 32bit integer
+            }
+            return hash.toString();
+        }
+        
+        // Check if the app is activated for this device
+        function checkActivationStatus() {
+            const deviceId = localStorage.getItem(DEVICE_ID_KEY);
+            const activated = localStorage.getItem(ACTIVATION_KEY);
+            
+            // If no device ID exists, generate one
+            if (!deviceId) {
+                const newDeviceId = generateDeviceId();
+                localStorage.setItem(DEVICE_ID_KEY, newDeviceId);
+                return false;
+            }
+            
+            // Check if the stored device ID matches the current device
+            const currentDeviceId = generateDeviceId();
+            if (deviceId !== currentDeviceId) {
+                return false;
+            }
+            
+            // Check if the app is activated
+            return activated === "true";
+        }
+        
+        // Show activation modal
+        function showActivationModal() {
+            document.getElementById('activationModal').style.display = 'flex';
+            document.getElementById('mainApp').style.display = 'none';
+        }
+        
+        // Hide activation modal and show app
+        function hideActivationModal() {
+            document.getElementById('activationModal').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+        }
+        
+        // Check activation code
+        function checkActivation() {
+            const enteredCode = document.getElementById('activationCode').value;
+            
+            if (enteredCode === ACTIVATION_CODE) {
+                // Activate the app
+                localStorage.setItem(ACTIVATION_KEY, "true");
+                hideActivationModal();
+            } else {
+                // Show error
+                document.getElementById('activationError').style.display = 'block';
+            }
+        }
+        
+        // Initialize the app
+        function initApp() {
+            const isActivated = checkActivationStatus();
+            
+            if (isActivated) {
+                hideActivationModal();
+            } else {
+                showActivationModal();
+            }
+        }
+        
+        // Rest of your existing code with modifications
+        let sampleText = `الحياة الاجتماعية خلق الله تعالى الإنسان محبا للاختلاط والتآلف مع غيره من بني البشر فلا يمكن أن يعيش الإنسان السوي وحده من دون رفقة وأنيس فالحياة الاجتماعية هي جانب من جوانب حياة أي إنسان لا يمكن تجاهلها ولا تجاوزها فالله تعالى عندما خلق الناس جعلهم متفاوتين في قدراتهم العقلية والبدنية مما يجعلهم في حاجة بعضهم البعض باستمرار فالخباز يحتاج إلى الحداد والحداد يحتاج إلى الطبيب والمهندس والمعلم وغيرها من الأعمال يرتبط الإنسان بغيره من الناس بعلاقات يسودها الحب والتعاون والتفاهم سواء علاقات أسرية أو علاقات عمل أو صداقة أو أي نوع من العلاقات الاجتماعية التي تفرض على الشخص الاختلاط مع الآخرين وتقديم الخدمات المختلفة لبعضهم البعض ويجب على الأشخاص الاتصاف بمحاسن الأخلاق والتعامل بها فيما بينهم مثل الصدق والأمانة والإخلاص وتقديم يد المساعدة والابتعاد عن الغيبة وأذية الآخرين فالحياة الاجتماعية السليمة يجب أن تسودها الأخلاق الفاضلة ومعرفة كل شخص حدوده ومدى مساحة الحرية التي يتمتع بها فكما هو معروف تنتهي حريتك عندما تبدأ حرية الآخرين وهذا كله لتكون العلاقات الاجتماعية سليمة وخالية من المشاكل الأسرة والمجتمع تعتبر الأسرة هي الركن الأساسي في تكوين أي مجتمع وتحكم الروابط الاجتماعية فشخصية الفرد تتكون في الأساس منذ صغره فإذا كانت تربيته سليمة والبيئة التي تربى فيها سليمة وخالية من المشاكل فيخرج فردا طبيعيا `;
+
+        let timeLeft = 600;
+        let timer;
+        let isActive = false;
+        let words = sampleText.split(' ');
+
+        // Switch between tabs
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Load saved texts if saved tab is selected
+            if (tabId === 'saved-tab') {
+                loadSavedTexts();
+            }
+        }
+
+        // Toggle text manager
+        function toggleTextManager() {
+            const textManager = document.getElementById('textManager');
+            textManager.classList.toggle('show');
+        }
+
+        // Load saved texts from localStorage
+        function loadSavedTexts() {
+            const savedTexts = JSON.parse(localStorage.getItem('typingTexts')) || {};
+            const select = document.getElementById('savedTexts');
+            select.innerHTML = '<option value="">اختر نصاً محفوظاً</option>';
+            
+            Object.entries(savedTexts).forEach(([title, text]) => {
+                const option = document.createElement('option');
+                option.value = title;
+                option.textContent = title;
+                select.appendChild(option);
+            });
+            
+            // Update text list display
+            updateTextList(savedTexts);
+        }
+
+        // Update the text list display
+        function updateTextList(savedTexts) {
+            const textList = document.getElementById('textList');
+            textList.innerHTML = '';
+            
+            if (Object.keys(savedTexts).length === 0) {
+                textList.innerHTML = '<div class="no-texts">لا توجد نصوص محفوظة</div>';
+                return;
+            }
+            
+            Object.entries(savedTexts).forEach(([title, text]) => {
+                const textItem = document.createElement('div');
+                textItem.className = 'text-item';
+                textItem.innerHTML = `
+                    <div class="text-item-title">${title}</div>
+                    <div class="text-item-actions">
+                        <button class="set-text-btn" onclick="loadTextByTitle('${title}')">تحميل</button>
+                        <button class="save-text-btn" onclick="deleteTextByTitle('${title}')">حذف</button>
+                    </div>
+                `;
+                textList.appendChild(textItem);
+            });
+        }
+
+        // Load text by title
+        function loadTextByTitle(title) {
+            const savedTexts = JSON.parse(localStorage.getItem('typingTexts')) || {};
+            const selectedText = savedTexts[title];
+            
+            if (selectedText) {
+                sampleText = selectedText;
+                words = sampleText.split(' ');
+                displayText();
+                
+                // Update the dropdown selection
+                document.getElementById('savedTexts').value = title;
+                
+                // Close text manager
+                document.getElementById('textManager').classList.remove('show');
+            }
+        }
+
+        // Delete text by title
+        function deleteTextByTitle(title) {
+            const savedTexts = JSON.parse(localStorage.getItem('typingTexts')) || {};
+            
+            if (savedTexts[title]) {
+                const confirmDelete = confirm(`هل أنت متأكد أنك تريد حذف النص "${title}"؟`);
+                if (confirmDelete) {
+                    delete savedTexts[title];
+                    localStorage.setItem('typingTexts', JSON.stringify(savedTexts));
+                    loadSavedTexts();
+                    
+                    // If the deleted text was the current one, reset to default
+                    if (document.getElementById('savedTexts').value === title) {
+                        document.getElementById('savedTexts').value = "";
+                    }
+                }
+            }
+        }
+
+        // Load text when selected from dropdown
+        function loadSavedText() {
+            const select = document.getElementById('savedTexts');
+            const savedTexts = JSON.parse(localStorage.getItem('typingTexts')) || {};
+            const selectedText = savedTexts[select.value];
+            
+            if (selectedText) {
+                sampleText = selectedText;
+                words = sampleText.split(' ');
+                displayText();
+            }
+        }
+
+        // Add predefined text
+        function addPredefinedText(title, text) {
+            const savedTexts = JSON.parse(localStorage.getItem('typingTexts')) || {};
+            
+            // Check if text with same title already exists
+            if (savedTexts[title]) {
+                const useAnyway = confirm(`يوجد نص بنفس العنوان بالفعل. هل تريد استبداله؟`);
+                if (!useAnyway) return;
+            }
+            
+            savedTexts[title] = text;
+            localStorage.setItem('typingTexts', JSON.stringify(savedTexts));
+            
+            // Load the text
+            sampleText = text;
+            words = sampleText.split(' ');
+            displayText();
+            
+            // Update selection
+            document.getElementById('savedTexts').value = title;
+            
+            // Show success message
+            alert(`تم إضافة النص "${title}" بنجاح`);
+            
+            // Close text manager
+            document.getElementById('textManager').classList.remove('show');
+        }
+
+        // Save new text
+        function saveCustomText() {
+            let title = document.getElementById('textTitle').value.trim();
+            const text = document.getElementById('customText').value.trim();
+            
+            if (!text) {
+                alert('يرجى إدخال نص');
+                return;
+            }
+            
+            // If no title provided, generate one
+            if (!title) {
+                const now = new Date();
+                title = `نص مخصص ${now.getDate()}-${now.getMonth()+1}-${now.getFullYear()} ${now.getHours()}:${now.getMinutes()}`;
+            }
+
+            const savedTexts = JSON.parse(localStorage.getItem('typingTexts')) || {};
+            savedTexts[title] = text;
+            localStorage.setItem('typingTexts', JSON.stringify(savedTexts));
+            
+            loadSavedTexts();
+            alert('تم حفظ النص بنجاح');
+            
+            // Clear the input fields
+            document.getElementById('textTitle').value = '';
+            document.getElementById('customText').value = '';
+        }
+
+        // Set custom text
+        function setCustomText() {
+            const newText = document.getElementById('customText').value.trim();
+            if (newText) {
+                sampleText = newText;
+                words = sampleText.split(' ');
+                displayText();
+                
+                // Close text manager
+                document.getElementById('textManager').classList.remove('show');
+            }
+        }
+
+        function displayText() {
+            const textDisplay = document.getElementById('textDisplay');
+            textDisplay.innerHTML = words.map((word, index) => 
+                `<span class="word" id="word-${index}">${word}</span>`
+            ).join(' ');
+        }
+
+        function startTest() {
+            isActive = true;
+            timeLeft = 600;
+            document.getElementById('userInput').value = '';
+            document.getElementById('userInput').disabled = false;
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('userInput').focus();
+            
+            displayText();
+            updateTimer();
+
+            if (timer) {
+                clearInterval(timer);
+            }
+
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                if (timeLeft <= 0) {
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.querySelector('.timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function finishTest() {
+            clearInterval(timer);
+            isActive = false;
+            document.getElementById('userInput').disabled = true;
+            
+            const userWords = document.getElementById('userInput').value.split(' ');
+            const correct = userWords.filter((word, i) => word === words[i]).length;
+            const incorrect = userWords.length - correct;
+
+            document.getElementById('correctWords').textContent = correct;
+            document.getElementById('incorrectWords').textContent = incorrect;
+            document.getElementById('results').style.display = 'block';
+        }
+
+        document.getElementById('userInput').addEventListener('input', function(e) {
+            if (!isActive) return;
+
+            const userWords = e.target.value.split(' ');
+            words.forEach((word, index) => {
+                const wordElement = document.getElementById(`word-${index}`);
+                if (index < userWords.length) {
+                    if (userWords[index] === word) {
+                        wordElement.className = 'word correct';
+                    } else {
+                        wordElement.className = 'word incorrect';
+                    }
+                } else if (index === userWords.length) {
+                    wordElement.className = 'word current';
+                } else {
+                    wordElement.className = 'word';
+                }
+            });
+        });
+
+        function deleteSavedText() {
+            const select = document.getElementById('savedTexts');
+            const savedTexts = JSON.parse(localStorage.getItem('typingTexts')) || {};
+
+            if (!select.value) {
+                alert("يرجى اختيار نص لحذفه");
+                return;
+            }
+
+            const confirmDelete = confirm(`هل أنت متأكد أنك تريد حذف النص "${select.value}"؟`);
+            if (confirmDelete) {
+                delete savedTexts[select.value];
+                localStorage.setItem('typingTexts', JSON.stringify(savedTexts));
+                loadSavedTexts();
+                alert("تم حذف النص بنجاح!");
+            }
+        }
+
+        // Initialize the app on page load
+        window.onload = function() {
+            initApp();
+            
+            // Only load the rest if activated
+            if (checkActivationStatus()) {
+                loadSavedTexts();
+                displayText();
+            }
+        }
+    </script>
+</body>
+</html>
